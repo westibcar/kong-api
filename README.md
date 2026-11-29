@@ -44,11 +44,11 @@ avalie atualizações e compatibilidade antes de utilizar fora do laboratório.
 
 Nenhuma alteração no cluster é feita apenas por criar estes arquivos.
 
-1. Crie um repositório Git e envie o conteúdo deste diretório para a branch
-   escolhida. Em ambos os arquivos em `argocd/`, substitua
-   `https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git` pelo endereço real e
-   ajuste `targetRevision` se necessário. O Argo CD precisa ter acesso ao
-   repositório Git e a `https://charts.konghq.com`.
+1. Os arquivos apontam para `https://github.com/westibcar/kong-api.git`,
+   branch `main`. Envie as alterações a essa branch antes de sincronizar.
+   O Argo CD precisa ter acesso ao repositório Git e a
+   `https://charts.konghq.com`. Se usar outro repositório ou branch, ajuste
+   ambos os arquivos em `argocd/`.
 2. No contexto correto, crie e sincronize primeiro a Application do Kong:
 
    ```bash

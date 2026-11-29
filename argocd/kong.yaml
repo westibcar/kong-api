@@ -13,7 +13,7 @@ spec:
         releaseName: kong
         valueFiles:
           - $values/kong/values.yaml
-    - repoURL: https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
+    - repoURL: https://github.com/westibcar/kong-api.git
       targetRevision: main
       ref: values
   destination:
