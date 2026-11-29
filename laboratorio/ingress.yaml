@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kong-lab-uday-backend
+  namespace: uday-app
+  annotations:
+    konghq.com/strip-path: "false"
+spec:
+  ingressClassName: kong-lab
+  rules:
+    - host: kong.uday.corp
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: backend-service
+                port:
+                  number: 8000

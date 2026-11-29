@@ -1,0 +1,32 @@
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: kong-lab
+  namespace: istio-system
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+    - port:
+        number: 80
+        name: http
+        protocol: HTTP
+      hosts:
+        - kong.uday.corp
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: kong-lab
+  namespace: kong
+spec:
+  hosts:
+    - kong.uday.corp
+  gateways:
+    - istio-system/kong-lab
+  http:
+    - route:
+        - destination:
+            host: kong-kong-proxy.kong.svc.cluster.local
+            port:
+              number: 80

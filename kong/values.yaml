@@ -1,0 +1,21 @@
+env:
+  database: "off"
+
+proxy:
+  type: ClusterIP
+  tls:
+    enabled: false
+
+admin:
+  enabled: false
+
+manager:
+  enabled: false
+
+ingressController:
+  enabled: true
+  ingressClass: kong-lab
+  admissionWebhook:
+    enabled: false
+
+replicaCount: 1

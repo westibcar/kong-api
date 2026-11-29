@@ -1,0 +1,33 @@
+apiVersion: configuration.konghq.com/v1
+kind: KongClusterPlugin
+metadata:
+  name: kong-lab-prometheus
+  annotations:
+    kubernetes.io/ingress.class: kong-lab
+  labels:
+    global: "true"
+plugin: prometheus
+config:
+  status_code_metrics: true
+  latency_metrics: true
+  bandwidth_metrics: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kong-lab-metrics
+  namespace: kong
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/path: /metrics
+    prometheus.io/port: "8100"
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: kong
+    app.kubernetes.io/component: app
+    app.kubernetes.io/instance: kong
+  ports:
+    - name: metrics
+      port: 8100
+      targetPort: 8100
