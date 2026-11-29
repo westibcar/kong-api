@@ -25,6 +25,7 @@ O gateway usa uma única réplica, sem TLS ou autenticação adicional. Ele não
 deve ser exposto à internet; o hostname também expõe `/docs`, `/openapi.json`
 e outras rotas do backend que não tenham proteção própria. A API administrativa
 não tem Service externo; o controller precisa acessá-la internamente no pod.
+Os listeners usam apenas IPv4, pois o nó testado não aceita sockets IPv6.
 O webhook de admissão do Kong está desativado para evitar criar um webhook
 que intercepte recursos do cluster inteiro neste primeiro laboratório.
 

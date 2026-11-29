@@ -1,5 +1,8 @@
 env:
   database: "off"
+  proxy_listen: "0.0.0.0:8000"
+  admin_listen: "127.0.0.1:8444 http2 ssl"
+  status_listen: "0.0.0.0:8100"
 
 proxy:
   type: ClusterIP
