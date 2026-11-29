@@ -23,8 +23,7 @@ O Kong não usa o PostgreSQL da aplicação nem cria outro banco.
 
 O gateway usa uma única réplica, sem TLS ou autenticação adicional. Ele não
 deve ser exposto à internet; o hostname também expõe `/docs`, `/openapi.json`
-e outras rotas do backend que não tenham proteção própria. A API administrativa
-não tem Service externo; o controller precisa acessá-la internamente no pod.
+e outras rotas do backend que não tenham proteção própria.
 Os listeners usam apenas IPv4, pois o nó testado não aceita sockets IPv6.
 O webhook de admissão do Kong está desativado para evitar criar um webhook
 que intercepte recursos do cluster inteiro neste primeiro laboratório.
@@ -101,6 +100,26 @@ testes locais.
 Se não funcionar, examine `kubectl -n kong logs deploy/kong-kong -c
 ingress-controller`, `kubectl -n kong logs deploy/kong-kong -c proxy`,
 os eventos do Ingress e o estado de sincronização das Applications.
+
+## Kong Manager experimental
+
+O Manager está disponível em `http://kong-manager.uday.corp` e usa a Admin API
+em `http://kong-admin.uday.corp`. Configure os dois nomes no DNS interno para
+o IP do `istio-ingressgateway` (atualmente `192.168.1.20`). Ambos também são
+acessíveis pelos Services ClusterIP dentro do cluster.
+
+**Atenção:** por escolha para este laboratório, os dois endpoints usam HTTP
+sem autenticação. Qualquer cliente capaz de alcançá-los pode ler dados
+administrativos e usar a Admin API para substituir a configuração inteira,
+inclusive com `POST /config`. Não há política de rede nesta configuração:
+não publique esses endpoints na internet e use-os somente em uma rede confiável.
+Antes de qualquer uso real, proteja a Admin API e o Manager com autenticação,
+autorização, TLS e restrições de rede.
+
+O Kong não garante a compatibilidade do Manager com DB-less. A interface pode
+apresentar dados incompletos; não é possível criar, editar ou excluir entidades
+pelo Manager nesse modo. O Kubernetes e o Git permanecem a fonte de verdade:
+altere os manifests e sincronize pelo Argo CD.
 
 ## Observabilidade
 

@@ -13,6 +13,8 @@ spec:
         protocol: HTTP
       hosts:
         - kong.uday.corp
+        - kong-manager.uday.corp
+        - kong-admin.uday.corp
 ---
 apiVersion: networking.istio.io/v1
 kind: VirtualService
@@ -30,3 +32,37 @@ spec:
             host: kong-kong-proxy.kong.svc.cluster.local
             port:
               number: 80
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: kong-manager
+  namespace: kong
+spec:
+  hosts:
+    - kong-manager.uday.corp
+  gateways:
+    - istio-system/kong-lab
+  http:
+    - route:
+        - destination:
+            host: kong-kong-manager.kong.svc.cluster.local
+            port:
+              number: 8002
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: kong-admin
+  namespace: kong
+spec:
+  hosts:
+    - kong-admin.uday.corp
+  gateways:
+    - istio-system/kong-lab
+  http:
+    - route:
+        - destination:
+            host: kong-kong-admin.kong.svc.cluster.local
+            port:
+              number: 8001

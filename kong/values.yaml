@@ -1,7 +1,10 @@
 env:
   database: "off"
   proxy_listen: "0.0.0.0:8000"
-  admin_listen: "127.0.0.1:8444 http2 ssl"
+  admin_listen: "0.0.0.0:8001, 127.0.0.1:8444 http2 ssl"
+  admin_gui_listen: "0.0.0.0:8002"
+  admin_gui_url: "http://kong-manager.uday.corp"
+  admin_gui_api_url: "http://kong-admin.uday.corp"
   status_listen: "0.0.0.0:8100"
 
 proxy:
@@ -10,10 +13,18 @@ proxy:
     enabled: false
 
 admin:
-  enabled: false
+  enabled: true
+  type: ClusterIP
+  http:
+    enabled: true
+  tls:
+    enabled: false
 
 manager:
-  enabled: false
+  enabled: true
+  type: ClusterIP
+  tls:
+    enabled: false
 
 ingressController:
   enabled: true
